@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chlamydia Study Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .table-row-hover:hover {
+            background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
+            transform: scale(1.005);
+        }
+        
+        .zebra-stripe:nth-child(even) {
+            background: rgba(248, 250, 252, 0.6);
+        }
+        
+        .zebra-stripe:nth-child(even):hover {
+            background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
+        }
+        
+        /* Badge animations */
+        .badge-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+        
+        /* Icon container styles */
+        .icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            margin-right: 8px;
+        }
+        
+        /* Scrollbar styling */
+        .custom-scroll::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Section title styling */
+        .section-divider {
+            background: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+        }
+        
+        .section-icon {
+            background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6 lg:p-8">
+    <!-- Main Header -->
+    <div class="glass-card rounded-2xl p-6 mb-6 sticky top-4 z-50">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="icon-wrapper section-icon text-white">
+                    <i data-lucide="microscope" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-slate-800">Chlamydia Study Dashboard</h1>
+                    <p class="text-slate-500 text-sm mt-1">Obligate Intracellular Parasites • Unique Biphasic Cycle</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-3">
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-rose-100 text-rose-700">
+                    <i data-lucide="alert-circle" class="w-3 h-3"></i>
+                    Gram-Negative (No Peptidoglycan)
+                </span>
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+                    <i data-lucide="eye" class="w-3 h-3"></i>
+                    Blindness Risk
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Reference Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="glass-card rounded-xl p-4 border-l-4 border-rose-400">
+            <div class="flex items-center gap-3">
+                <div class="icon-wrapper bg-rose-100">
+                    <i data-lucide="activity" class="w-5 h-5 text-rose-600"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 uppercase tracking-wide">Gram Stain</p>
+                    <p class="font-bold text-rose-600">Negative (-)</p>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border-l-4 border-indigo-400">
+            <div class="flex items-center gap-3">
+                <div class="icon-wrapper bg-indigo-100">
+                    <i data-lucide="circle" class="w-5 h-5 text-indigo-600"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 uppercase tracking-wide">Morphology</p>
+                    <p class="font-bold text-indigo-600">Cocci/Bacilli</p>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border-l-4 border-emerald-400">
+            <div class="flex items-center gap-3">
+                <div class="icon-wrapper bg-emerald-100">
+                    <i data-lucide="lock" class="w-5 h-5 text-emerald-600"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 uppercase tracking-wide">Requirement</p>
+                    <p class="font-bold text-emerald-600">Intracellular</p>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card rounded-xl p-4 border-l-4 border-amber-400">
+            <div class="flex items-center gap-3">
+                <div class="icon-wrapper bg-amber-100">
+                    <i data-lucide="clock" class="w-5 h-5 text-amber-600"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 uppercase tracking-wide">Cycle Time</p>
+                    <p class="font-bold text-amber-600">48-72 Hours</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: GENERAL PROPERTIES -->
+    <div class="glass-card rounded-2xl overflow-hidden mb-6">
+        <div class="section-divider px-6 py-4 flex items-center gap-3">
+            <div class="bg-white/20 rounded-lg p-2">
+                <i data-lucide="info" class="w-5 h-5 text-white"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white">I. General Properties of Chlamydia</h2>
+        </div>
+        
+        <div class="p-6 space-y-6">
+            <!-- Key Definition -->
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-5 border border-indigo-100">
+                <div class="flex items-start gap-3">
+                    <div class="icon-wrapper bg-indigo-100">
+                        <i data-lucide="book-open" class="w-5 h-5 text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-indigo-900 mb-2">Definition</h3>
+                        <p class="text-slate-700">Chlamydia is a <span class="font-semibold text-indigo-700">prokaryote</span> that is an <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">obligate intracellular parasite</span> of eukaryotic cells, has a <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-700">unique developmental cycle</span>, and can pass through bacterial filters.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Grid -->
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="glass-card rounded-xl p-5 border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="icon-wrapper bg-rose-100">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-rose-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-slate-800">Key Structural Features</h3>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700 text-sm">Small, <span class="font-medium">obligate intracellular parasites</span></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700 text-sm">Cell wall similar to <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-rose-100 text-rose-700">Gram-negative</span> but <span class="font-bold text-rose-600">lacks peptidoglycan</span></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700 text-sm">No capsule or flagella</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700 text-sm">Contains DNA, RNA, and ribosomes</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700 text-sm">Multiplies using <span class="font-medium">binary fission</span></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-slate-700 text-sm">Susceptible to certain antibiotics</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-xl p-5 border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="icon-wrapper bg-amber-100">
+                            <i data-lucide="flask-conical" class="w-5 h-5 text-amber-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-slate-800">Culture Methods</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700">
+                            <i data-lucide="egg" class="w-4 h-4"></i>
+                            Embryonated egg
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700">
+                            <i data-lucide="cells" class="w-4 h-4"></i>
+                            Cell culture
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700">
+                            <i data-lucide="mouse" class="w-4 h-4"></i>
+                            Animal inoculation
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Common Cell Lines:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 rounded text-xs font-medium bg-blue-50 text-blue-700">McCoy cells</span>
+                        <span class="px-2 py-1 rounded text-xs font-medium bg-blue-50 text-blue-700">Hep-2 cell line</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-5 border border-slate-200 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="icon-wrapper bg-red-100">
+                            <i data-lucide="thermometer" class="w-5 h-5 text-red-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-slate-800">Resistance & Sensitivity</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Weak Against:</p>
+                            <ul class="space-y-1 text-sm text-slate-700">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-500"></i>
+                                    Heat (10 min at 60°C)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="droplets" class="w-3.5 h-3.5 text-blue-500"></i>
+                                    0.1% formalin, ether
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wide mb-2">Sensitive To:</p>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-green-50 text-green-700">Erythromycin</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-green-50 text-green-700">Doxycycline</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-green-50 text-green-700">Tetracycline</span>
+                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-green-50 text-green-700">Sulfanilamide</span>
+                            </div>
+                        </div>
+                        <div class="bg-red-50 rounded-lg p-3 border border-red-100">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-red-600"></i>
+                                <span class="text-xs font-semibold text-red-700 uppercase">Not Effective</span>
+                            </div>
+                            <p class="text-sm text-red-800 font-medium">Penicillin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: DEVELOPMENTAL CYCLE -->
+    <div class="glass-card rounded-2xl overflow-hidden mb-6">
+        <div class="section-divider px-6 py-4 flex items-center gap-3">
+            <div class="bg-white/20 rounded-lg p-2">
+                <i data-lucide="refresh-cw" class="w-5 h-5 text-white"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white">II. The Developmental Cycle (Biphasic) - 48-72 Hours</h2>
+        </div>
+        
+        <div class="p-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Elementary Body Card -->
+                <div class="relative overflow-hidden rounded-xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-white">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-rose-100 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-wrapper bg-rose-500 text-white">
+                                <i data-lucide="virus" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-rose-800">Elementary Body (EB)</h3>
+                                <p class="text-xs text-rose-600 uppercase tracking-wide">Extracellular • Infectious</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center">
+                                    <i data-lucide="ruler" class="w-4 h-4 text-rose-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Size</p>
+                                    <p class="font-semibold text-slate-800">Small (0.2 - 0.4 µm)</p>
+                                </div>
+                            </div>
+                             <
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Infectivity</p>
+                                    <p class="font-semibold text-emerald-700">Infectious (Environmentally Stable)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="x-circle" class="w-4 h-4 text-slate-500"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Activity</p>
+                                    <p class="font-semibold text-slate-800">Binds receptors, <span class="text-rose-600">Cannot replicate</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center">
+                                    <i data-lucide="shield" class="w-4 h-4 text-amber-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Membrane</p>
+                                    <p class="font-semibold text-slate-800">Rigid outer membrane</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center">
+                                    <i data-lucide="castle" class="w-4 h-4 text-amber-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Environment</p>
+                                    <p class="font-semibold text-slate-800">Resistant to harsh conditions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reticulate Body Card -->
+                <div class="relative overflow-hidden rounded-xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-white">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-100 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-wrapper bg-indigo-500 text-white">
+                                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-indigo-800">Reticulate Body (RB)</h3>
+                                <p class="text-xs text-indigo-600 uppercase tracking-wide">Intracytoplasmic • Reproductive</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center">
+                                    <i data-lucide="ruler" class="w-4 h-4 text-indigo-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Size</p>
+                                    <p class="font-semibold text-slate-800">Larger (0.5 - 1.2 µm)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="x-circle" class="w-4 h-4 text-slate-500"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Infectivity</p>
+                                    <p class="font-semibold text-slate-600">Non-infectious</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                                    <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Activity</p>
+                                    <p class="font-semibold text-slate-800">Metabolically active, replicates by <span class="text-indigo-600">binary fission</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                                    <i data-lucide="shield-off" class="w-4 h-4 text-red-500"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Membrane</p>
+                                    <p class="font-semibold text-slate-800">Fragile membrane</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+                                <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="eye" class="w-4 h-4 text-slate-500"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Microscopy</p>
+                                    <p class="font-semibold text-slate-800">Found in inclusion bodies with EBs</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cycle Flow Diagram -->
+            <div class="mt-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                <p class="text-sm font-medium text-slate-600 mb-3">Cycle Process Flow:</p>
+                <div class="flex flex-wrap items-center justify-center gap-2 md:gap-4">
+                    <span class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-sm font-medium">Endocytosis</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-700 text-sm font-medium">Vacuole Formation</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-purple-100 text-purple-700 text-sm font-medium">Inclusion Bodies</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-700 text-sm font-medium">Condensation</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-700 text-sm font-medium">Release</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: SPECIES COMPARISON -->
+    <div class="glass-card rounded-2xl overflow-hidden mb-6">
+        <div class="section-divider px-6 py-4 flex items-center gap-3">
+            <div class="bg-white/20 rounded-lg p-2">
+                <i data-lucide="table" class="w-5 h-5 text-white"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white">III. The Main Pathogenic Chlamydia (Comparison)</h2>
+        </div>
+        
+        <div class="overflow-x-auto custom-scroll">
+            <table class="w-full min-w-[900px]">
+                <thead class="sticky-header">
+                    <tr>
+                        <th class="px-4 py-4 text-left text-sm font-bold text-slate-700 border-b border-slate-200 min-w-[160px]">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="feature-search" class="w-4 h-4 text-slate-400"></i>
+                                Feature
+                            </div>
+                        </th>
+                        <th class="px-4 py-4 text-left text-sm font-bold text-indigo-700 border-b border-indigo-200 min-w-[280px] bg-indigo-50/80">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                                Chlamydia trachomatis
+                            </div>
+                        </th>
+                        <th class="px-4 py-4 text-left text-sm font-bold text-emerald-700 border-b border-emerald-200 min-w-[240px] bg-emerald-50/80">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="lungs" class="w-4 h-4"></i>
+                                Chlamydia pneumoniae
+                            </div>
+                        </th>
+                        <th class="px-4 py-4 text-left text-sm font-bold text-amber-700 border-b border-amber-200 min-w-[240px] bg-amber-50/80">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="bird" class="w-4 h-4"></i>
+                                Chlamydia psittaci
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-row-hover zebra-stripe transition-all duration-200">
+                        <td class="px-4 py-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="dna" class="w-4 h-4 text-slate-600"></i>
+                                </div>
+                                <span class="font-medium text-slate-800">Classification / Variants</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-indigo-50/30">
+                            <div class="space-y-2">
+                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-bold bg-indigo-100 text-indigo-700">3 Biovars</span>
+                                <ol class="text-sm text-slate-700 space-y-1 list-decimal list-inside">
+                                    <li><span class="font-medium">Biovar Trachoma:</span> A, B, Ba, C, D, Da, E, F, G, H, I, Ia, J, K</li>
+                                    <li><span class="font-medium">Biovar LGV:</span> L1, L2, L2a, L3</li>
+                                    <li><span class="font-medium">Biovar Mouse</span></li>
+                                </ol>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-emerald-50/30">
+                            <div class="space-y-2">
+                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-700">Single Serotype</span>
+                                <p class="text-sm text-slate-700"><span class="font-semibold">TWAR</span> (Taiwan Acute Respiratory)</p>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-amber-50/30">
+                            <div class="space-y-2">
+                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-bold bg-amber-100 text-amber-700">Psittacosis</span>
+                                <p class="text-sm text-slate-700">Natural reservoir: <span class="font-medium">All bird species</span></p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="table-row-hover zebra-stripe transition-all duration-200">
+                        <td class="px-4 py-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="route" class="w-4 h-4 text-slate-600"></i>
+                                </div>
+                                <span class="font-medium text-slate-800">Transmission</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-indigo-50/30">
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-rose-500 mt-0.5"></i>
+                                    <span><span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-700">Sexual</span> transmission</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="hand" class="w-3.5 h-3.5 text-amber-500 mt-0.5"></i>
+                                    <span>Direct contact (eye-hand-eye)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="share-2" class="w-3.5 h-3.5 text-slate-500 mt-0.5"></i>
+                                    <span>Indirect (basins, towels, toys)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="baby" class="w-3.5 h-3.5 text-purple-500 mt-0.5"></i>
+                                    <span><span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold bg-purple-100 text-purple-700">Vertical</span> transmission</span>
+                                </li>
+                            </ul>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-emerald-50/30">
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-500 mt-0.5"></i>
+                                    <span>Person-to-person by <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-700">droplets</span></span>
+                                </li>
+                            </ul>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-amber-50/30">
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="bird" class="w-3.5 h-3.5 text-amber-500 mt-0.5"></i>
+                                    <span>Respiratory: <span class="font-medium">Animal exposure</span></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="wind" class="w-3.5 h-3.5 text-slate-500 mt-0.5"></i>
+                                    <span>Dust: <span class="font-medium">Infectious bird excrement</span></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="x-circle" class="w-3.5 h-3.5 text-red-400 mt-0.5"></i>
+                                    <span class="text-slate-500">Person-to-person: <span class="line-through">Rare</span></span>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="table-row-hover zebra-stripe transition-all duration-200">
+                        <td class="px-4 py-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="target" class="w-4 h-4 text-slate-600"></i>
+                                </div>
+                                <span class="font-medium text-slate-800">Target / Main Diseases</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-indigo-50/30">
+                            <div class="space-y-2">
+                                <div class="p-2 bg-indigo-100 rounded-lg border-l-4 border-indigo-500">
+                                    <span class="text-xs font-bold text-indigo-700 uppercase">Serotypes A, B, Ba, C</span>
+                                    <p class="text-sm font-medium text-indigo-900">Trachoma (<span class="text-rose-600">Blindness!</span>)</p>
+                                </div>
+                                <div class="p-2 bg-purple-100 rounded-lg border-l-4 border-purple-500">
+                                    <span class="text-xs font-bold text-purple-700 uppercase">Serotypes B-K</span>
+                                    <p class="text-sm font-medium text-purple-900">Inclusion Conjunctivitis</p>
+                                </div>
+                                <div class="p-2 bg-pink-100 rounded-lg border-l-4 border-pink-500">
+                                    <span class="text-xs font-bold text-pink-700 uppercase">Serotypes D-K</span>
+                                    <p class="text-sm font-medium text-pink-900">Genital: NGU, Cervicitis, PID</p>
+                                </div>
+                                <div class="p-2 bg-rose-100 rounded-lg border-l-4 border-rose-500">
+                                    <span class="text-xs font-bold text-rose-700 uppercase">L1-L3 (LGV)</span>
+                                    <p class="text-sm font-medium text-rose-900">Lymphogranuloma venereum</p>
+                                </div>
+                                <p class="text-xs text-slate-500">Infant Pneumonia, Proctitis</p>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-emerald-50/30">
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="lungs" class="w-3.5 h-3.5 text-emerald-500 mt-0.5"></i>
+                                    <span><span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-700">Atypical Pneumonia</span></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="thermometer-sun" class="w-3.5 h-3.5 text-amber-500 mt-0.5"></i>
+                                    <span>~20% community-acquired pneumonia</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-blue-500 mt-0.5"></i>
+                                    <span>Pharyngitis (Common)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-500 mt-0.5"></i>
+                                    <span>Upper & lower respiratory infections</span>
+                                </li>
+                            </ul>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-amber-50/30">
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="bird" class="w-3.5 h-3.5 text-amber-500 mt-0.5"></i>
+                                    <span><span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700">Psittacosis</span> (Parrot Fever)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="activity" class="w-3.5 h-3.5 text-rose-500 mt-0.5"></i>
+                                    <span>Range: Subclinical to fatal pneumonia</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-red-500 mt-0.5"></i>
+                                    <span>High mortality sepsis reported</span>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="table-row-hover zebra-stripe transition-all duration-200">
+                        <td class="px-4 py-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="stethoscope" class="w-4 h-4 text-slate-600"></i>
+                                </div>
+                                <span class="font-medium text-slate-800">Clinical Symptoms</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-indigo-50/30">
+                            <div class="space-y-2">
+                                <div class="p-2 bg-rose-50 rounded border border-rose-200">
+                                    <p class="text-xs font-bold text-rose-700 uppercase mb-1">Trachoma</p>
+                                    <ul class="text-xs text-slate-700 space-y-0.5">
+                                        <li>• Tears, mucosa congestion, purulent discharge</li>
+                                        <li>• <span class="text-rose-600 font-medium">Trachomatous Scarring</span></li>
+                                        <li>• <span class="text-rose-600 font-medium">Trachomatous Trichiasis</span> (ingrowing eyelashes)</li>
+                                        <li>• <span class="text-rose-600 font-medium">Corneal Opacity</span></li>
+                                    </ul>
+                                </div>
+                                <div class="p-2 bg-purple-50 rounded border border-purple-200">
+                                    <p class="text-xs font-bold text-purple-700 uppercase mb-1">Infants</p>
+                                    <p class="text-xs text-slate-700">Inclusion conjunctivitis, eosinophilic pneumonia</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-emerald-50/30">
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
+                                    <span>Most cases: <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600">Asymptomatic</span></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="thermometer-sun" class="w-3.5 h-3.5 text-amber-500 mt-0.5"></i>
+                                    <span>Symptomatic: Sore throat, hoarseness, fever, headache, persistent cough</span>
+                                </li>
+                            </ul>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-amber-50/30">
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="lungs" class="w-3.5 h-3.5 text-amber-500 mt-0.5"></i>
+                                    <span>Most: <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700">Atypical Pneumonia</span></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="thermometer-sun" class="w-3.5 h-3.5 text-rose-500 mt-0.5"></i>
+                                    <span>Fever, chills, dry cough, headache, sore throat, nausea, vomiting</span>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr class="table-row-hover zebra-stripe transition-all duration-200">
+                        <td class="px-4 py-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="heart-pulse" class="w-4 h-4 text-slate-600"></i>
+                                </div>
+                                <span class="font-medium text-slate-800">Extra-Pulmonary / Complications</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-indigo-50/30">
+                            <div class="flex flex-wrap gap-1">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-700">
+                                    <i data-lucide="eye" class="w-3 h-3"></i>
+                                    Blindness (Trachoma)
+                                </span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-purple-100 text-purple-700">
+                                    <i data-lucide="baby" class="w-3 h-3"></i>
+                                    Eosinophilic pneumonia (Infants)
+                                </span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-emerald-50/30">
+                            <p class="text-xs font-medium text-slate-600 mb-1">Potential links to:</p>
+                            <ul class="text-sm text-slate-700 space-y-0.5">
+                                <li>• Myocarditis, Pericarditis, Endocarditis</li>
+                                <li>• Coronary heart disease</li>
+                                <li>• <span class="text-amber-600 font-medium">Atherosclerosis</span></li>
+                            </ul>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-amber-50/30">
+                            <div class="flex flex-wrap gap-1">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-700">
+                                    <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+                                    Sepsis
+                                </span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-red-100 text-red-700">
+                                    <i data-lucide="skull" class="w-3 h-3"></i>
+                                    High mortality
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="table-row-hover zebra-stripe transition-all duration-200">
+                        <td class="px-4 py-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                    <i data-lucide="pill" class="w-4 h-4 text-slate-600"></i>
+                                </div>
+                                <span class="font-medium text-slate-800">Diagnosis & Treatment</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-indigo-50/30">
+                            <div class="space-y-2">
+                                <div>
+                                    <p class="text-xs font-medium text-slate-600 mb-1">Treatment:</p>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">Erythromycin</span>
+                                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">Tetracycline</span>
+                                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">Quinolone</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-rose-600"><i data-lucide="clock" class="w-3 h-3 inline"></i> Trachoma: Long-term therapy necessary</p>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-emerald-50/30">
+                            <p class="text-xs text-slate-500 italic">(Specific diagnosis method not detailed)</p>
+                        </td>
+                        <td class="px-4 py-4 border-b border-slate-100 bg-amber-50/30">
+                            <div class="space-y-2">
+                                <div>
+                                    <p class="text-xs font-medium text-slate-600 mb-1">Diagnosis:</p>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-700">
+                                        <i data-lucide="test-tube" class="w-3 h-3 mr-1"></i>
+                                        Serological
+                                    </span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium text-slate-600 mb-1">Treatment:</p>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">Doxycycline</span>
+                                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">Erythromycin</span>
+                                        <span class="px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700">Tetracycline</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECTION 4: SEROTYPE SUMMARY -->
+    <div class="glass-card rounded-2xl overflow-hidden mb-6">
+        <div class="section-divider px-6 py-4 flex items-center gap-3">
+            <div class="bg-white/20 rounded-lg p-2">
+                <i data-lucide="fingerprint" class="w-5 h-5 text-white"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white">IV. Detailed Serotype Guide (C. trachomatis)</h2>
+        </div>
+        
+        <div class="p-6">
+            <div class="grid md:grid-cols-3 gap-4">
+                <!-- Serotypes A-C -->
+                <div class="relative overflow-hidden rounded-xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 to-white">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-rose-100 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-wrapper bg-rose-500 text-white">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-rose-800">Serotypes A, B, Ba, C</h3>
+                                <p class="text-xs text-rose-600 uppercase tracking-wide">Trachoma Group</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/60 rounded-lg p-3 border border-rose-100">
+                            <p class="text-sm font-semibold text-rose-800 mb-2">Associated Disease:</p>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="eye-off" class="w-5 h-5 text-rose-500"></i>
+                                <span class="font-bold text-rose-700">TRACHOMA</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-2">Chronic eye infection → Scarring → <span class="text-rose-600 font-medium">Blindness</span></p>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3 text-center">"A-B-C for <span class="font-semibold text-rose-600">Blindness</span>"</p>
+                    </div>
+                </div>
+
+                <!-- Serotypes B-K -->
+                <div class="relative overflow-hidden rounded-xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-white">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-purple-100 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-wrapper bg-purple-500 text-white">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-800">Serotypes B-K</h3>
+                                <p class="text-xs text-purple-600 uppercase tracking-wide">Genital/Eye Group</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="bg-white/60 rounded-lg p-2 border border-purple-100">
+                                <p class="text-xs font-semibold text-purple-800">Inclusion Conjunctivitis</p>
+                                <p class="text-xs text-slate-600">Newborns (purulent) & Adults (acute follicular)</p>
+                            </div>
+                            <div class="bg-white/60 rounded-lg p-2 border border-purple-100">
+                                <p class="text-xs font-semibold text-purple-800">Infant Pneumonia</p>
+                            </div>
+                            <div class="bg-white/60 rounded-lg p-2 border border-purple-100">
+                                <p class="text-xs font-semibold text-purple-800">NGU</p>
+                                <p class="text-xs text-slate-600">Males & Females</p>
+                            </div>
+                            <div class="bg-white/60 rounded-lg p-2 border border-purple-100">
+                                <p class="text-xs font-semibold text-purple-800">Genital Complications</p>
+                                <p class="text-xs text-slate-600">Epididymitis, Cervicitis, Salpingitis, PID</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3 text-center">"B-K for <span class="font-semibold text-purple-600">Babies & Kissing</span>"</p>
+                    </div>
+                </div>
+
+                <!-- Serotypes L1-L3 -->
+                <div class="relative overflow-hidden rounded-xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-white">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-indigo-100 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="icon-wrapper bg-indigo-500 text-white">
+                                <i data-lucide="activity" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-indigo-800">Serotypes L1, L2, L2a, L3</h3>
+                                <p class="text-xs text-indigo-600 uppercase tracking-wide">LGV Group</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/60 rounded-lg p-3 border border-indigo-100">
+                            <p class="text-sm font-semibold text-indigo-800 mb-2">Associated Disease:</p>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="tree-deciduous" class="w-5 h-5 text-indigo-500"></i>
+                                <span class="font-bold text-indigo-700">LGV</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-2">Lymphogranuloma venereum</p>
+                        </div>
+                        <div class="mt-3 p-2 bg-indigo-100 rounded-lg">
+                            <p class="text-xs text-indigo-700 text-center font-medium">"L for <span class="font-bold">Lymph</span>"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Mnemonic Card -->
+    <div class="glass-card rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="icon-wrapper bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+                <i data-lucide="lightbulb" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">Quick Mnemonics</h3>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200">
+                <p class="text-xs font-bold text-rose-700 mb-1">ABCs = Blindness</p>
+                <p class="text-xs text-slate-600">Serotypes A, B, Ba, C → Trachoma</p>
+            </div>
+            <div class="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                <p class="text-xs font-bold text-purple-700 mb-1">L = Lymph</p>
+                <p class="text-xs text-slate-600">L1-L3 → Lymphogranuloma venereum</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                <p class="text-xs font-bold text-emerald-700 mb-1">TWAR = Respiratory</p>
+                <p class="text-xs text-slate-600">C. pneumoniae → TWAR strain (Atypical pneumonia)</p>
+            </div>
+            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200">
+                <p class="text-xs font-bold text-amber-700 mb-1">Birds = Psittacosis</p>
+                <p class="text-xs text-slate-600">C. psittaci → Bird reservoir</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize all Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
